@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lúcifer em cena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Plano: um cartao por cena, deslizando de lado. Cor da faixa = emocao. Caixa amarela = o gesto que nao pode faltar. */
+:root{--bg:#eef1f5;--card:#ffffff;--ink:#0e141b;--mute:#566270;--line:#d5dbe3;--mark:#ffe14d;--pink:#ff9cc2;--onmark:#0e141b;--btn:#0e141b;--onbtn:#ffffff;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.45 var(--body);display:flex;flex-direction:column}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #3a8fd9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px 8px}
+.top b{font:800 20px/1.1 var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.curve{display:flex;gap:4px;padding:0 16px 10px}
+.curve button{flex:1;height:14px;border:0;border-radius:4px;background:var(--e);padding:0;opacity:.4}
+.curve button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:4px 16px 24px}
+.in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.band{background:var(--e);color:var(--eon);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.band small{font-size:15px;font-weight:700;opacity:.9;letter-spacing:.02em;text-transform:uppercase}
+.band h2{font:800 36px/1 var(--display);text-wrap:balance;text-transform:uppercase}
+.band p{font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pills span{background:rgba(0,0,0,.22);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.c-white .pills span,.c-gold .pills span{background:rgba(0,0,0,.12)}
+.think{font:600 22px/1.25 var(--display);padding:2px 4px;text-wrap:balance}
+.think small{display:block;font:700 13px/1 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.key{background:var(--mark);color:var(--onmark);border-radius:16px;padding:14px 16px;font-size:21px;font-weight:700;line-height:1.3}
+.key small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h3{font:700 13px/1.2 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:11px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font:800 16px/30px var(--display);width:30px;height:30px;border-radius:50%;background:var(--e);color:var(--eon);text-align:center}
+.song{display:flex;flex-direction:column;gap:9px}
+.song li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.song li i{font:800 13px/24px var(--display);font-style:normal;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 8px;height:24px;white-space:nowrap}
+.warn{border-left:5px solid var(--e);padding:4px 0 4px 12px;color:var(--mute);font-size:17px}
+.warn b{color:var(--ink)}
+.say{background:var(--pink);color:var(--onmark);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.say small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.say p{font:800 23px/1.2 var(--display)}
+.say p span{display:block;font:400 15px/1.3 var(--body);margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid button{background:var(--e);color:var(--eon);border:0;border-radius:14px;padding:10px 8px;text-align:left;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.grid button b{font:800 22px/1 var(--display)}
+.grid button span{font-size:13px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.rules li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules li i{font-style:normal;font-weight:700}
+.sw{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;color:var(--onmark)}
+.nav{display:flex;gap:10px;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.nav button{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 18px/1 var(--display);background:var(--btn);color:var(--onbtn)}
+.nav button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);flex:0 0 34%}
+.nav button:disabled{opacity:.3}
+</style></head><body>
+<header class="top"><b id="where">Lúcifer · Michael</b><button id="theme" type="button">Claro / Escuro</button></header>
+<nav class="curve" id="curve" aria-label="Cenas"><button data-i="0" aria-label="Mapa" style="--e:#4a5563;--eon:#fff"></button>
+<button data-i="1" aria-label="Cena 1" style="--e:#dfe6ee;--eon:#0e141b"></button>
+<button data-i="2" aria-label="Cena 2" style="--e:#f2b619;--eon:#16130a"></button>
+<button data-i="3" aria-label="Cena 3" style="--e:#6d3fc9;--eon:#fff"></button>
+<button data-i="4" aria-label="Cena 4" style="--e:#b5382f;--eon:#fff"></button>
+<button data-i="5" aria-label="Cena 5" style="--e:#7d1414;--eon:#fff"></button>
+</nav><main class="deck" id="deck">
+<article class="card" data-name="Lúcifer · Michael" style="--e:#12161c;--eon:#fff"><div class="in">
+<div class="think"><small>Lúcifer · Michael · No Princípio</small>O mais bonito do Céu. Queria o trono, perdeu tudo e foi buscar vingança no jardim.</div><div class="grid">
+<button data-i="1" style="--e:#dfe6ee;--eon:#0e141b"><b>1</b><span>Os tronos<br>INVEJA</span></button>
+<button data-i="2" style="--e:#f2b619;--eon:#16130a"><b>2</b><span>O regente<br>FALSIDADE</span></button>
+<button data-i="3" style="--e:#6d3fc9;--eon:#fff"><b>3</b><span>A fofoca<br>SEDUÇÃO</span></button>
+<button data-i="4" style="--e:#b5382f;--eon:#fff"><b>4</b><span>A guerra<br>FÚRIA</span></button>
+<button data-i="5" style="--e:#7d1414;--eon:#fff"><b>5</b><span>A serpente<br>VENENO DOCE</span></button>
+</div>
+<div class="box"><h3>Como ler cada cartão</h3><ul class="rules"><li><i><span class="sw" style="background:var(--mark)">Amarelo</span></i><span>O gesto que não pode faltar. Esqueceu tudo? Faça só este.</span></li><li><i><span class="sw" style="background:var(--pink)">Rosa</span></i><span>Fala em voz alta. Você não tem: tudo é corpo e rosto.</span></li><li><i>Faixa</i><span>A emoção da cena, em letra grande.</span></li><li><i>1, 2, 3</i><span>O que fazer enquanto a música toca.</span></li></ul></div>
+<div class="box"><h3>O segredo do personagem</h3><ul class="rules"><li><i>Não é monstro</i><span>Lúcifer era o anjo mais honrado. <b>Seja elegante e bonito de ver.</b> Vilão de careta não assusta ninguém.</span></li><li><i>Quieto</i><span><b>Quanto menos você se mexe, mais perigoso parece.</b> Vira a cabeça devagar. Anda sem pressa.</span></li><li><i>Sorriso</i><span><b>A boca sorri, o olho não.</b> Treine no espelho.</span></li><li><i>Olhar</i><span>No Céu, seu olho sempre volta para o <b>trono.</b> No jardim, para a <b>Eva.</b></span></li></ul></div>
+<div class="box"><h3>O corpo conta a história</h3><ul class="rules"><li><i>No Céu</i><span><b>Peito aberto, queixo alto.</b> Orgulho.</span></li><li><i>Na guerra</i><span><b>Tenso, rápido, punho fechado.</b></span></li><li><i>No jardim</i><span><b>Macio e lento,</b> como cobra. Nunca movimento brusco.</span></li></ul></div>
+<div class="box"><h3>Final da peça</h3><p>No círculo em volta da igreja, de mãos dadas e em silêncio, você já não é o personagem. <b>Cabeça erguida, rosto em paz.</b> Na última música, cante sorrindo.</p></div>
+<div class="box"><h3>3 regras para a peça inteira</h3><ol class="steps"><li><span><b>Metade da velocidade.</b> O nervoso acelera tudo.</span></li><li><span><b>Rosto para o público.</b> De costas ninguém vê emoção.</span></li><li><span><b>Acabou a tarefa? Pare, respire, olhe para alguém.</b> Parado com intenção é atuação. Andar à toa é embromação.</span></li></ol></div>
+<div class="box"><h3>Pergunte à direção</h3><ul class="song"><li><i>?</i><span>Depois que Adão morde o fruto, eu saio por onde e em que momento?</span></li><li><i>?</i><span>Na guerra, quais são os golpes combinados com o Gabriel?</span></li><li><i>?</i><span>A cobra fica na mão o tempo todo ou eu deixo na árvore?</span></li></ul></div>
+</div></article>
+<article class="card c-white" data-name="Cena 1 · Os tronos" style="--e:#dfe6ee;--eon:#0e141b"><div class="in">
+<div class="band"><small>Cena 1 · narração de abertura</small><h2>Inveja</h2><p>Você entra sozinho, de preto e branco, e vê os tronos vazios.</p><div class="pills"><span>Corpo elegante</span><span>Sozinho no palco</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Por que Ele e não eu?”</div>
+<div class="key"><small>Não pode faltar</small>Pare na frente do trono. Estenda a mão quase tocando. Recolha a mão e feche o punho.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra devagar,</b> como dono do lugar.</span></li><li><span><b>Vê os tronos e para.</b> Dois segundos.</span></li><li><span><b>Olha em volta</b> para ver se alguém está vendo.</span></li><li><span><b>Chega perto do trono maior.</b> Mão quase toca.</span></li><li><span><b>Recolhe a mão, fecha o punho,</b> ajeita a roupa e disfarça.</span></li></ol></div>
+<div class="box"><h3>A emoção</h3><p>Não é raiva ainda. É <b>desejo.</b> Olhe para o trono como quem olha uma coisa linda que não pode ter.</p></div>
+<p class="warn"><b>Cuidado:</b> nada de cara de mau aqui. O público precisa gostar de você primeiro.</p>
+</div></article>
+<article class="card c-gold" data-name="Cena 2 · O regente" style="--e:#f2b619;--eon:#16130a"><div class="in">
+<div class="band"><small>Cena 2 · música Invocação, começo</small><h2>Falsidade</h2><p>Você rege o coral que adora a Deus. Por fora perfeito, por dentro fervendo.</p><div class="pills"><span>Postura perfeita</span><span>Sorriso de vitrine</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Eles cantam por minha causa. Eu é que rejo.”</div>
+<div class="key"><small>Não pode faltar</small>Quando a Trindade for coroada, pare de reger por um instante e olhe para as coroas com o maxilar travado.</div>
+<div class="box"><h3>Enquanto a música toca</h3><ul class="song"><li><i>1</i><span><b>Rege bonito.</b> Braços largos, gostando de ser visto. Olha para o coral como quem diz “olhem para mim”.</span></li><li><i>2</i><span><b>A Trindade entra.</b> Você se curva junto com todos, mas é o <b>último a baixar a cabeça e o primeiro a levantar.</b></span></li><li><i>3</i><span><b>A coroação.</b> Trava. Olha as coroas. Volta a reger, agora mais duro.</span></li></ul></div>
+<p class="warn"><b>Cuidado:</b> não exagere o ódio. É um segundo de máscara caindo e você recoloca.</p>
+</div></article>
+<article class="card c-purple" data-name="Cena 3 · A fofoca" style="--e:#6d3fc9;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 3 · música Invocação, solo</small><h2>Sedução</h2><p>Você passa pelo coral plantando dúvida, um por um.</p><div class="pills"><span>Voz no ouvido</span><span>Mão no ombro</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Eu só estou fazendo perguntas.”</div>
+<div class="key"><small>Não pode faltar</small>Chegue por trás de um anjo, fale no ouvido dele apontando o trono com o queixo, e saia antes de ele responder.</div>
+<div class="box"><h3>Como instigar sem falar</h3><ol class="steps"><li><span><b>Escolhe um anjo.</b> Chega por trás, mão no ombro.</span></li><li><span><b>Cochicha.</b> Aponta o trono com o queixo, não com o dedo.</span></li><li><span><b>Ombros para cima:</b> “você acha justo?”</span></li><li><span><b>Passa para o próximo.</b> Três ou quatro anjos, cada um de um jeito.</span></li><li><span><b>Caian e Pietro</b> são os que você conquista. Pare mais tempo neles.</span></li></ol></div>
+<div class="box"><h3>A emoção</h3><p>Você é <b>simpático e preocupado,</b> como amigo dando conselho. A mentira vem embrulhada em carinho.</p></div>
+<p class="warn"><b>Cuidado:</b> a Amanda te lembra da hora. Não comece antes do solo.</p>
+</div></article>
+<article class="card c-red" data-name="Cena 4 · A guerra" style="--e:#b5382f;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 4 · música Invocação, final</small><h2>Fúria</h2><p>A máscara cai. Você tira a veste branca e desafia o Filho.</p><div class="pills"><span>Corpo tenso</span><span>Espada na mão</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Agora eles vão ver quem eu sou.”</div>
+<div class="key"><small>Não pode faltar</small>Tire a veste branca devagar, olhando para o trono, e jogue no chão com desprezo.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Tira a veste</b> encarando o trono. Caian e Pietro copiam você.</span></li><li><span><b>Muda de lado no palco.</b> Reúne os dois e combina o ataque.</span></li><li><span><b>Recebe a espada.</b> Olha a lâmina, gosta.</span></li><li><span><b>Desafia Gabriel de longe:</b> aponta a espada, chama com a mão.</span></li><li><span><b>Luta.</b> Só os golpes ensaiados.</span></li><li><span><b>Expulso:</b> cai, olha o trono pela última vez e sai correndo pelo corredor.</span></li></ol></div>
+<div class="box"><h3>Na saída</h3><p>Corra, mas <b>olhe para trás uma vez.</b> Não é medo. É ódio de quem promete voltar.</p></div>
+<p class="warn"><b>Cuidado:</b> luta é coreografia. Nada de improviso com espada perto do coral.</p>
+</div></article>
+<article class="card c-dark" data-name="Cena 5 · A serpente" style="--e:#7d1414;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 5 · narração da queda</small><h2>Veneno doce</h2><p>Você volta para destruir o que Deus mais ama. Fruta na mão direita, cobra na esquerda.</p><div class="pills"><span>Lento e macio</span><span>Luz vermelha na árvore</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Não posso ferir Deus. Mas posso ferir quem Ele ama.”</div>
+<div class="key"><small>Não pode faltar</small>Nunca empurre a fruta. Abra a mão com ela na palma e espere a Eva vir pegar.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra com maldade,</b> olha o casal de longe e vai para a árvore.</span></li><li><span><b>Espera.</b> Parado, só os olhos seguem a Eva.</span></li><li><span>Ela chega perto. <b>A cobra “fala”:</b> mexa a mão esquerda perto dela.</span></li><li><span>Ela se assusta. <b>Recue um passo, mão aberta:</b> “calma, sou amigo”.</span></li><li><span><b>Conversa:</b> aponta a árvore, aponta o céu, faz cara de dúvida.</span></li><li><span><b>Oferece a fruta</b> na palma. Espera.</span></li><li><span>Ela morde. <b>Sorriso lento.</b> Você recua para a sombra e assiste.</span></li></ol></div>
+<div class="box"><h3>Enquanto Adão decide</h3><ul class="song"><li><i>1</i><span><b>Fica parado</b> perto da árvore. Não roube a cena dele.</span></li><li><i>2</i><span><b>Só o rosto trabalha:</b> sorriso crescendo aos poucos.</span></li><li><i>3</i><span>Adão morde: <b>olha para o alto,</b> para o Céu, com cara de “ganhei”.</span></li></ul></div>
+<p class="warn"><b>Cuidado:</b> se você se mexer muito aqui, o público olha para você e perde o Adão.</p>
+</div></article>
+</main><footer class="nav"><button class="ghost" id="prev" type="button">Voltar</button><button id="next" type="button">Começar</button></footer>
+<script>
+(function(){
+  var deck=document.getElementById('deck'),cards=[].slice.call(deck.children),K='np-lucifer',
+      where=document.getElementById('where'),prev=document.getElementById('prev'),next=document.getElementById('next'),
+      dots=[].slice.call(document.querySelectorAll('#curve button')),cur=-1;
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:'smooth'});}
+  function paint(){
+    var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===cur)return;cur=i;
+    where.textContent=cards[i].dataset.name;
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
+    prev.disabled=i===0;next.disabled=i===cards.length-1;
+    next.textContent=i===cards.length-1?'Fim':(i===0?'Começar':'Próxima');
+    try{localStorage.setItem(K,i);}catch(e){}
+  }
+  deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint);});
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+  });
+  paint();
+  try{var s=+localStorage.getItem(K);if(s>0&&cards[s]){deck.scrollLeft=cards[s].offsetLeft-deck.offsetLeft;paint();}}catch(e){}
+})();
+</script></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesus em cena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Plano: um cartao por cena, deslizando de lado. Cor da faixa = emocao. Caixa amarela = o gesto que nao pode faltar. */
+:root{--bg:#eef1f5;--card:#ffffff;--ink:#0e141b;--mute:#566270;--line:#d5dbe3;--mark:#ffe14d;--pink:#ff9cc2;--onmark:#0e141b;--btn:#0e141b;--onbtn:#ffffff;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.45 var(--body);display:flex;flex-direction:column}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #3a8fd9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px 8px}
+.top b{font:800 20px/1.1 var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.curve{display:flex;gap:4px;padding:0 16px 10px}
+.curve button{flex:1;height:14px;border:0;border-radius:4px;background:var(--e);padding:0;opacity:.4}
+.curve button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:4px 16px 24px}
+.in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.band{background:var(--e);color:var(--eon);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.band small{font-size:15px;font-weight:700;opacity:.9;letter-spacing:.02em;text-transform:uppercase}
+.band h2{font:800 36px/1 var(--display);text-wrap:balance;text-transform:uppercase}
+.band p{font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pills span{background:rgba(0,0,0,.22);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.c-white .pills span,.c-gold .pills span{background:rgba(0,0,0,.12)}
+.think{font:600 22px/1.25 var(--display);padding:2px 4px;text-wrap:balance}
+.think small{display:block;font:700 13px/1 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.key{background:var(--mark);color:var(--onmark);border-radius:16px;padding:14px 16px;font-size:21px;font-weight:700;line-height:1.3}
+.key small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h3{font:700 13px/1.2 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:11px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font:800 16px/30px var(--display);width:30px;height:30px;border-radius:50%;background:var(--e);color:var(--eon);text-align:center}
+.song{display:flex;flex-direction:column;gap:9px}
+.song li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.song li i{font:800 13px/24px var(--display);font-style:normal;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 8px;height:24px;white-space:nowrap}
+.warn{border-left:5px solid var(--e);padding:4px 0 4px 12px;color:var(--mute);font-size:17px}
+.warn b{color:var(--ink)}
+.say{background:var(--pink);color:var(--onmark);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.say small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.say p{font:800 23px/1.2 var(--display)}
+.say p span{display:block;font:400 15px/1.3 var(--body);margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid button{background:var(--e);color:var(--eon);border:0;border-radius:14px;padding:10px 8px;text-align:left;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.grid button b{font:800 22px/1 var(--display)}
+.grid button span{font-size:13px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.rules li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules li i{font-style:normal;font-weight:700}
+.sw{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;color:var(--onmark)}
+.nav{display:flex;gap:10px;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.nav button{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 18px/1 var(--display);background:var(--btn);color:var(--onbtn)}
+.nav button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);flex:0 0 34%}
+.nav button:disabled{opacity:.3}
+</style></head><body>
+<header class="top"><b id="where">Jesus · Gabriel</b><button id="theme" type="button">Claro / Escuro</button></header>
+<nav class="curve" id="curve" aria-label="Cenas"><button data-i="0" aria-label="Mapa" style="--e:#4a5563;--eon:#fff"></button>
+<button data-i="1" aria-label="Cena 1" style="--e:#dfe6ee;--eon:#0e141b"></button>
+<button data-i="2" aria-label="Cena 2" style="--e:#2c84d6;--eon:#fff"></button>
+<button data-i="3" aria-label="Cena 3" style="--e:#1f9a68;--eon:#fff"></button>
+<button data-i="4" aria-label="Cena 4" style="--e:#f2b619;--eon:#16130a"></button>
+<button data-i="5" aria-label="Cena 5" style="--e:#4a5563;--eon:#fff"></button>
+<button data-i="6" aria-label="Cena 6" style="--e:#b5382f;--eon:#fff"></button>
+<button data-i="7" aria-label="Cena 7" style="--e:#7d1414;--eon:#fff"></button>
+<button data-i="8" aria-label="Cena 8" style="--e:#f2b619;--eon:#16130a"></button>
+</nav><main class="deck" id="deck">
+<article class="card" data-name="Jesus · Gabriel" style="--e:#12161c;--eon:#fff"><div class="in">
+<div class="think"><small>Jesus · Gabriel · No Princípio</small>Cria com alegria, vence a guerra, vê os filhos caírem e se oferece para morrer por eles.</div><div class="grid">
+<button data-i="1" style="--e:#dfe6ee;--eon:#0e141b"><b>1</b><span>A guerra<br>FIRMEZA</span></button>
+<button data-i="2" style="--e:#2c84d6;--eon:#fff"><b>2</b><span>Haja luz<br>ALEGRIA</span></button>
+<button data-i="3" style="--e:#1f9a68;--eon:#fff"><b>3</b><span>Adão e Eva<br>TERNURA</span></button>
+<button data-i="4" style="--e:#f2b619;--eon:#16130a"><b>4</b><span>O sábado<br>AMIZADE</span></button>
+<button data-i="5" style="--e:#4a5563;--eon:#fff"><b>5</b><span>Depois da queda<br>DOR</span></button>
+<button data-i="6" style="--e:#b5382f;--eon:#fff"><b>6</b><span>Eu vou<br>ENTREGA</span></button>
+<button data-i="7" style="--e:#7d1414;--eon:#fff"><b>7</b><span>A cruz no jardim<br>PROMESSA</span></button>
+<button data-i="8" style="--e:#f2b619;--eon:#16130a"><b>8</b><span>A volta<br>VITÓRIA</span></button>
+</div>
+<div class="box"><h3>Como ler cada cartão</h3><ul class="rules"><li><i><span class="sw" style="background:var(--mark)">Amarelo</span></i><span>O gesto que não pode faltar. Esqueceu tudo? Faça só este.</span></li><li><i><span class="sw" style="background:var(--pink)">Rosa</span></i><span>Fala em voz alta. Você não tem: tudo é corpo e rosto.</span></li><li><i>Faixa</i><span>A emoção da cena, em letra grande.</span></li><li><i>1, 2, 3</i><span>O que fazer enquanto a música toca.</span></li></ul></div>
+<div class="box"><h3>Como fazer Deus em cena</h3><ul class="rules"><li><i>Calma</i><span><b>Deus nunca tem pressa.</b> Tudo lento e inteiro.</span></li><li><i>Olhar</i><span><b>Olhe as criaturas como pai olha filho pequeno.</b> Carinho o tempo todo.</span></li><li><i>Trio</i><span><b>Vocês três são um.</b> Olhem um para o outro antes de agir. Movam juntos.</span></li><li><i>Público</i><span><b>Nunca de costas.</b> O Cleiton vai lembrar.</span></li></ul></div>
+<div class="box"><h3>Sua curva</h3><ul class="rules"><li><i>Cenas 1 a 5</i><span><b>Alegria de criador.</b> Sorriso fácil.</span></li><li><i>Cena 6</i><span><b>Decisão.</b> A cena mais importante sua.</span></li><li><i>Cenas 7 e 8</i><span><b>Peso da cruz,</b> depois a maior alegria.</span></li></ul></div>
+<div class="box"><h3>Final da peça</h3><p>No círculo em volta da igreja, de mãos dadas e em silêncio, você já não é o personagem. <b>Cabeça erguida, rosto em paz.</b> Na última música, cante sorrindo.</p></div>
+<div class="box"><h3>3 regras para a peça inteira</h3><ol class="steps"><li><span><b>Metade da velocidade.</b> O nervoso acelera tudo.</span></li><li><span><b>Rosto para o público.</b> De costas ninguém vê emoção.</span></li><li><span><b>Acabou a tarefa? Pare, respire, olhe para alguém.</b> Parado com intenção é atuação. Andar à toa é embromação.</span></li></ol></div>
+<div class="box"><h3>Pergunte à direção</h3><ul class="song"><li><i>?</i><span>Sou eu quem canta o “Eu vou” ou outra voz canta e eu atuo?</span></li><li><i>?</i><span>Na guerra, quais são os golpes combinados com o Michael?</span></li><li><i>?</i><span>Saio com a cruz pelo corredor até onde?</span></li></ul></div>
+</div></article>
+<article class="card c-white" data-name="Cena 1 · A guerra" style="--e:#dfe6ee;--eon:#0e141b"><div class="in">
+<div class="band"><small>Cena 1 · música Invocação</small><h2>Firmeza</h2><p>Você é coroado, recebe a espada e expulsa Lúcifer.</p><div class="pills"><span>Coroa</span><span>Espada</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Eu não queria lutar contra você.”</div>
+<div class="key"><small>Não pode faltar</small>Antes de lutar, estenda a mão aberta para Lúcifer uma última vez. Ele recusa. Só então levante a espada.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra com a Trindade.</b> Recebe a coroa com a cabeça levemente baixa.</span></li><li><span><b>Vê Lúcifer instigando.</b> Tristeza, não raiva.</span></li><li><span><b>Sofia entrega a espada.</b> Olha para ela com pesar.</span></li><li><span><b>Chama Lucca e Miguel.</b> Combina o plano com gestos curtos.</span></li><li><span><b>Mão aberta para Lúcifer.</b> Ele desafia.</span></li><li><span><b>Luta e expulsa.</b> Aponta a saída com a espada.</span></li><li><span><b>Sobe ao lado do Robson.</b> Baixa a espada. Olha o corredor vazio, triste.</span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> você vence sem alegria. Perdeu um amigo.</p>
+</div></article>
+<article class="card c-blue" data-name="Cena 2 · Haja luz" style="--e:#2c84d6;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 2 · músicas Haja Luz e Disse Deus</small><h2>Alegria</h2><p>Vocês criam o mundo. É a parte mais divertida de Deus.</p><div class="pills"><span>Mãos em volta da Terra</span><span>Ajuda na decoração</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Vou fazer uma casa linda para eles.”</div>
+<div class="key"><small>Não pode faltar</small>Mãos em volta da Terra, olhem os três um para o outro e digam juntos “Haja luz”.</div>
+<div class="box"><h3>Enquanto a música toca</h3><ul class="song"><li><i>1</i><span><b>Olhar a Terra</b> com carinho, girando devagar em volta dela.</span></li><li><i>2</i><span><b>Ajudar na decoração</b> com o Bruno: coloque cada planta como quem pinta um quadro. Afaste, olhe, ajuste.</span></li><li><i>3</i><span><b>Admirar.</b> Os três juntos, braços cruzados ou mão no queixo, satisfeitos.</span></li></ul></div>
+<p class="warn"><b>Cuidado:</b> não vire ajudante de palco. Cada coisa que você põe, você <b>criou.</b></p>
+</div></article>
+<article class="card c-green" data-name="Cena 3 · Adão e Eva" style="--e:#1f9a68;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 3 · músicas Há um Deus e Eles se Amam</small><h2>Ternura</h2><p>Vocês moldam o homem. Você tem a ideia da mulher e traz ela pela mão.</p><div class="pills"><span>Moldar o barro</span><span>A costela</span><span>Traz a Eva</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Ele vai amar o presente.”</div>
+<div class="key"><small>Não pode faltar</small>Coloque a costela na caixa e saia devagar, sorrindo ansioso, como quem esconde uma surpresa.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Moldam o tecido marrom</b> com as mãos, concentrados.</span></li><li><span><b>Ficam ao lado do Adão,</b> de frente para o público, enquanto o Pai sopra.</span></li><li><span><b>Mostram o jardim para ele.</b></span></li><li><span>Adão sozinho com os bichos: <b>balance a cabeça “não está bom”</b> e cochiche a ideia para o Robson.</span></li><li><span><b>Fazem Adão dormir.</b> Tire a costela com cuidado.</span></li><li><span><b>Costela na caixa. Sai sorrindo.</b></span></li><li><span><b>Volta com a Stephanie</b> pela mão, devagar. Solta a mão dela perto do Adão e recua.</span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> ao entregar a Eva, saia do meio. O momento é deles.</p>
+</div></article>
+<article class="card c-gold" data-name="Cena 4 · O sábado" style="--e:#f2b619;--eon:#16130a"><div class="in">
+<div class="band"><small>Cena 4 · música Inevitável</small><h2>Amizade</h2><p>Deus desce e senta no chão com os filhos.</p><div class="pills"><span>Sentado com o casal</span><span>Você canta</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Fiz tudo isso para passar o dia com vocês.”</div>
+<div class="key"><small>Não pode faltar</small>Sente no chão no meio deles, na mesma altura, e cante olhando nos olhos de cada um.</div>
+<div class="box"><h3>Enquanto a música toca</h3><ul class="song"><li><i>1</i><span><b>Entra observando</b> o casal de longe, com um sorrisinho.</span></li><li><i>2</i><span><b>Senta com eles e canta.</b> Aponta as flores, o céu, o jardim: “é presente meu”.</span></li><li><i>3</i><span><b>Priscila canta.</b> Você escuta com eles. Aceita a fruta que oferecem.</span></li></ul></div>
+<p class="warn"><b>Cuidado:</b> cante para os dois, não para a plateia.</p>
+</div></article>
+<article class="card c-grey" data-name="Cena 5 · Depois da queda" style="--e:#4a5563;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 5 · narração do concílio</small><h2>Dor</h2><p>A notícia chega ao Céu. Vocês entram tristes e olham a Terra.</p><div class="pills"><span>Triste, mas sem arrastar</span><span>Você fica ao fundo</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Eu sei o que precisa ser feito.”</div>
+<div class="key"><small>Não pode faltar</small>Fique mais ao fundo, pensativo, olhando para as próprias mãos. Você já decidiu.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra com os dois.</b> Passo firme, rosto triste.</span></li><li><span><b>Os três olham a Terra.</b></span></li><li><span><b>Você se afasta para o fundo.</b> Mãos, depois a Terra, depois o Pai.</span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> não chore ainda. Aqui é silêncio e decisão.</p>
+</div></article>
+<article class="card c-red" data-name="Cena 6 · Eu vou" style="--e:#b5382f;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 6 · música Quem de Nós · sua cena principal</small><h2>Entrega</h2><p>Todos se oferecem. Só você pode ir.</p><div class="pills"><span>Tira a faixa dourada</span><span>Recebe a cruz</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Se a morte é o preço, eu pago.”</div>
+<div class="key"><small>Não pode faltar</small>Tire a faixa dourada devagar, olhe para ela e entregue. Você está abrindo mão do Céu.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span>Luiza e o coral se oferecem. <b>Olhe para eles com gratidão.</b> Bruno diz não.</span></li><li><span><b>Dá um passo à frente.</b> Mão no peito: “eu”.</span></li><li><span><b>Tira a faixa dourada e entrega à Luiza.</b> Ela recusa. Insista com carinho.</span></li><li><span>Robson e Luiza perguntam. <b>Responda só com a cabeça: sim.</b> Firme, olhando o Pai.</span></li><li><span><b>Bruno põe as mãos nos seus ombros.</b> Feche os olhos um instante.</span></li><li><span><b>Miguel traz o pano vermelho e a coroa de espinhos.</b> Tira a coroa de rei e coloca a de espinhos você mesmo.</span></li><li><span><b>Lucca põe a cruz em você.</b> O corpo cede com o peso.</span></li><li><span><b>Olha o Pai uma última vez</b> e sai pelo corredor.</span></li></ol></div>
+<div class="box"><h3>A emoção</h3><p>Não é tristeza de vítima. É <b>amor decidido.</b> Rosto calmo, olhos molhados.</p></div>
+<p class="warn"><b>Cuidado:</b> não corra na troca das coroas. É a imagem mais forte da peça.</p>
+</div></article>
+<article class="card c-dark" data-name="Cena 7 · A cruz no jardim" style="--e:#7d1414;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 7 · música Sangue, o preço do perdão</small><h2>Promessa</h2><p>Você entra com a cruz enquanto Adão sacrifica o cordeiro.</p><div class="pills"><span>Cruz nas costas</span><span>Senta na frente do altar</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Esse cordeiro sou eu.”</div>
+<div class="key"><small>Não pode faltar</small>Coloque a cruz na parede, sente na frente do altar e olhe para o Adão com compaixão, não com cobrança.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra devagar</b> com o peso da cruz.</span></li><li><span><b>Para e olha o casal</b> de longe.</span></li><li><span><b>Cruz na parede.</b></span></li><li><span><b>Senta na frente do altar.</b> No golpe, baixe a cabeça.</span></li></ol></div>
+</div></article>
+<article class="card c-gold" data-name="Cena 8 · A volta" style="--e:#f2b619;--eon:#16130a"><div class="in">
+<div class="band"><small>Cena 8 · música Somos do Senhor</small><h2>Vitória</h2><p>Você volta e acorda cada um pelo nome.</p><div class="pills"><span>Braços abertos</span><span>Derruba as lápides</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Acabou. Vim buscar vocês.”</div>
+<div class="key"><small>Não pode faltar</small>Ao levantar cada um, segure o rosto da pessoa com as duas mãos antes de abraçar.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entram os três,</b> braços erguidos chamando o coral.</span></li><li><span><b>Assiste aos reencontros</b> sorrindo.</span></li><li><span><b>Levanta o Carlos.</b> Abraço longo.</span></li><li><span><b>Levanta a Stephanie.</b> Abraço. Entrega um ao outro.</span></li><li><span><b>Levanta o Matheusinho</b> e leva pela mão até os pais.</span></li><li><span><b>Derrubam as lápides</b> com calma, uma por uma. A morte acabou.</span></li><li><span><b>Entram no círculo.</b></span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> não tenha pressa nos abraços. O público esperou a peça inteira por eles.</p>
+</div></article>
+</main><footer class="nav"><button class="ghost" id="prev" type="button">Voltar</button><button id="next" type="button">Começar</button></footer>
+<script>
+(function(){
+  var deck=document.getElementById('deck'),cards=[].slice.call(deck.children),K='np-jesus-gabriel',
+      where=document.getElementById('where'),prev=document.getElementById('prev'),next=document.getElementById('next'),
+      dots=[].slice.call(document.querySelectorAll('#curve button')),cur=-1;
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:'smooth'});}
+  function paint(){
+    var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===cur)return;cur=i;
+    where.textContent=cards[i].dataset.name;
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
+    prev.disabled=i===0;next.disabled=i===cards.length-1;
+    next.textContent=i===cards.length-1?'Fim':(i===0?'Começar':'Próxima');
+    try{localStorage.setItem(K,i);}catch(e){}
+  }
+  deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint);});
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+  });
+  paint();
+  try{var s=+localStorage.getItem(K);if(s>0&&cards[s]){deck.scrollLeft=cards[s].offsetLeft-deck.offsetLeft;paint();}}catch(e){}
+})();
+</script></body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abel em cena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Plano: um cartao por cena, deslizando de lado. Cor da faixa = emocao. Caixa amarela = o gesto que nao pode faltar. */
+:root{--bg:#eef1f5;--card:#ffffff;--ink:#0e141b;--mute:#566270;--line:#d5dbe3;--mark:#ffe14d;--pink:#ff9cc2;--onmark:#0e141b;--btn:#0e141b;--onbtn:#ffffff;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d12;--card:#161c25;--ink:#f3f6f9;--mute:#a3afbd;--line:#2a3340;--btn:#f3f6f9;--onbtn:#0a0d12;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.45 var(--body);display:flex;flex-direction:column}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #3a8fd9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px 8px}
+.top b{font:800 20px/1.1 var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.curve{display:flex;gap:4px;padding:0 16px 10px}
+.curve button{flex:1;height:14px;border:0;border-radius:4px;background:var(--e);padding:0;opacity:.4}
+.curve button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:4px 16px 24px}
+.in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.band{background:var(--e);color:var(--eon);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.band small{font-size:15px;font-weight:700;opacity:.9;letter-spacing:.02em;text-transform:uppercase}
+.band h2{font:800 36px/1 var(--display);text-wrap:balance;text-transform:uppercase}
+.band p{font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pills span{background:rgba(0,0,0,.22);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.c-white .pills span,.c-gold .pills span{background:rgba(0,0,0,.12)}
+.think{font:600 22px/1.25 var(--display);padding:2px 4px;text-wrap:balance}
+.think small{display:block;font:700 13px/1 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.key{background:var(--mark);color:var(--onmark);border-radius:16px;padding:14px 16px;font-size:21px;font-weight:700;line-height:1.3}
+.key small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h3{font:700 13px/1.2 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:11px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font:800 16px/30px var(--display);width:30px;height:30px;border-radius:50%;background:var(--e);color:var(--eon);text-align:center}
+.song{display:flex;flex-direction:column;gap:9px}
+.song li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.song li i{font:800 13px/24px var(--display);font-style:normal;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 8px;height:24px;white-space:nowrap}
+.warn{border-left:5px solid var(--e);padding:4px 0 4px 12px;color:var(--mute);font-size:17px}
+.warn b{color:var(--ink)}
+.say{background:var(--pink);color:var(--onmark);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.say small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.say p{font:800 23px/1.2 var(--display)}
+.say p span{display:block;font:400 15px/1.3 var(--body);margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid button{background:var(--e);color:var(--eon);border:0;border-radius:14px;padding:10px 8px;text-align:left;min-height:86px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.grid button b{font:800 22px/1 var(--display)}
+.grid button span{font-size:13px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.rules li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules li i{font-style:normal;font-weight:700}
+.sw{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;color:var(--onmark)}
+.nav{display:flex;gap:10px;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.nav button{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 18px/1 var(--display);background:var(--btn);color:var(--onbtn)}
+.nav button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);flex:0 0 34%}
+.nav button:disabled{opacity:.3}
+</style></head><body>
+<header class="top"><b id="where">Abel · Matheusinho</b><button id="theme" type="button">Claro / Escuro</button></header>
+<nav class="curve" id="curve" aria-label="Cenas"><button data-i="0" aria-label="Mapa" style="--e:#4a5563;--eon:#fff"></button>
+<button data-i="1" aria-label="Cena 1" style="--e:#f2b619;--eon:#16130a"></button>
+<button data-i="2" aria-label="Cena 2" style="--e:#178f8f;--eon:#fff"></button>
+<button data-i="3" aria-label="Cena 3" style="--e:#4a5563;--eon:#fff"></button>
+<button data-i="4" aria-label="Cena 4" style="--e:#f2b619;--eon:#16130a"></button>
+</nav><main class="deck" id="deck">
+<article class="card" data-name="Abel · Matheusinho" style="--e:#12161c;--eon:#fff"><div class="in">
+<div class="think"><small>Abel · Matheusinho · No Princípio</small>Ama a Deus, ama o irmão. Morre tentando acalmar ele. E acorda nos braços de Jesus.</div><div class="grid">
+<button data-i="1" style="--e:#f2b619;--eon:#16130a"><b>1</b><span>A oferta<br>FÉ</span></button>
+<button data-i="2" style="--e:#178f8f;--eon:#fff"><b>2</b><span>O irmão<br>PREOCUPAÇÃO</span></button>
+<button data-i="3" style="--e:#4a5563;--eon:#fff"><b>3</b><span>O corpo<br>IMÓVEL</span></button>
+<button data-i="4" style="--e:#f2b619;--eon:#16130a"><b>4</b><span>A volta<br>ALEGRIA</span></button>
+</div>
+<div class="box"><h3>Como ler cada cartão</h3><ul class="rules"><li><i><span class="sw" style="background:var(--mark)">Amarelo</span></i><span>O gesto que não pode faltar. Esqueceu tudo? Faça só este.</span></li><li><i><span class="sw" style="background:var(--pink)">Rosa</span></i><span>Fala em voz alta. Você não tem: tudo é corpo e rosto.</span></li><li><i>Faixa</i><span>A emoção da cena, em letra grande.</span></li><li><i>1, 2, 3</i><span>O que fazer enquanto a música toca.</span></li></ul></div>
+<div class="box"><h3>O jeito do Abel</h3><ul class="rules"><li><i>Manso</i><span><b>Movimento calmo, olhar doce.</b> Tudo o contrário do Caim.</span></li><li><i>Fé</i><span><b>Quando ora, é de verdade.</b> Olhos fechados, rosto para o alto.</span></li><li><i>Irmão</i><span><b>Ele ama o Caim até o fim.</b> Nunca revida.</span></li></ul></div>
+<div class="box"><h3>Como fazer o morto</h3><ul class="rules"><li><i>Posição</i><span><b>Caia de um jeito confortável.</b> Você vai ficar muito tempo assim.</span></li><li><i>Respirar</i><span><b>Pela barriga, bem devagar.</b> O peito quase não mexe.</span></li><li><i>Rosto</i><span><b>Olhos fechados sem apertar.</b> Boca relaxada.</span></li><li><i>Reagir</i><span><b>Nada.</b> Nem quando gritam, nem quando te carregam. Corpo mole.</span></li></ul></div>
+<div class="box"><h3>Final da peça</h3><p>No círculo em volta da igreja, de mãos dadas e em silêncio, você já não é o personagem. <b>Cabeça erguida, rosto em paz.</b> Na última música, cante sorrindo.</p></div>
+<div class="box"><h3>3 regras para a peça inteira</h3><ol class="steps"><li><span><b>Metade da velocidade.</b> O nervoso acelera tudo.</span></li><li><span><b>Rosto para o público.</b> De costas ninguém vê emoção.</span></li><li><span><b>Acabou a tarefa? Pare, respire, olhe para alguém.</b> Parado com intenção é atuação. Andar à toa é embromação.</span></li></ol></div>
+<div class="box"><h3>Pergunte à direção</h3><ul class="song"><li><i>?</i><span>Durante a meditação de 15 minutos, posso levantar atrás da cortina?</span></li><li><i>?</i><span>Onde a mão do Caim encosta no golpe?</span></li><li><i>?</i><span>Caio de frente ou de lado para o público?</span></li></ul></div>
+</div></article>
+<article class="card c-gold" data-name="Cena 1 · A oferta" style="--e:#f2b619;--eon:#16130a"><div class="in">
+<div class="band"><small>Cena 1 · narração de Caim e Abel</small><h2>Fé</h2><p>Você traz o melhor cordeiro, do jeito que Deus pediu.</p><div class="pills"><span>Corredor</span><span>Cordeiro no colo</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“É o meu melhor, Senhor.”</div>
+<div class="key"><small>Não pode faltar</small>Quando a luz acender, abra os olhos, olhe para o alto e sorria.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Entra pelo corredor</b> carregando o cordeiro com carinho.</span></li><li><span><b>Coloca no altar</b> devagar.</span></li><li><span><b>Ajoelha e ora.</b> Olhos fechados, mãos juntas.</span></li><li><span><b>A luz acende. Sorri.</b></span></li><li><span><b>Olha para o Caim</b> feliz, querendo dividir a alegria.</span></li></ol></div>
+</div></article>
+<article class="card c-teal" data-name="Cena 2 · O irmão" style="--e:#178f8f;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 2 · narração</small><h2>Preocupação</h2><p>Você vê o Caim fazendo errado e depois explodindo.</p><div class="pills"><span>Confuso</span><span>Tenta acalmar</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Calma, irmão. Dá para consertar.”</div>
+<div class="key"><small>Não pode faltar</small>Chegue perto do Caim com as duas mãos abertas, na altura do peito, como quem acalma alguém.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span>Caim põe os frutos. <b>Você olha confuso:</b> cabeça de lado.</span></li><li><span>Ele destrói o altar. <b>Você se assusta</b> e dá um passo para trás.</span></li><li><span><b>Vai até ele.</b> Mãos abertas. Aponta o cordeiro, aponta o céu: “faz do jeito certo”.</span></li><li><span>Ele empurra. <b>Você cambaleia para trás.</b></span></li><li><span><b>Volta mesmo assim.</b> Mão no ombro dele.</span></li><li><span><b>O golpe.</b> Olha nos olhos do irmão, surpreso. Cai.</span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> no empurrão, é você que se joga. Combine a distância com o Matheus.</p>
+</div></article>
+<article class="card c-grey" data-name="Cena 3 · O corpo" style="--e:#4a5563;--eon:#fff"><div class="in">
+<div class="band"><small>Cena 3 · do crime até a ressurreição</small><h2>Imóvel</h2><p>Seu pai grita com você no colo. Sua mãe chora. Te deitam em frente à lápide.</p><div class="pills"><span>Corpo mole</span><span>Muito tempo parado</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Estou dormindo.”</div>
+<div class="key"><small>Não pode faltar</small>Quando te pegarem, deixe os braços e a cabeça caírem soltos. Não ajude.</div>
+<div class="box"><h3>O que vai acontecer com você</h3><ol class="steps"><li><span><b>Adão entra, te sacode, te puxa para o colo e grita.</b> Não reaja.</span></li><li><span><b>Cortina fecha.</b> Meditação.</span></li><li><span><b>Eva entra gritando</b> e te abraça.</span></li><li><span><b>Te levam e deitam em frente à lápide.</b></span></li><li><span><b>Fica ali</b> enquanto a música começa.</span></li></ol></div>
+<p class="warn"><b>Cuidado:</b> se der vontade de rir ou coçar, respire fundo e conte até 10 devagar.</p>
+</div></article>
+<article class="card c-gold" data-name="Cena 4 · A volta" style="--e:#f2b619;--eon:#16130a"><div class="in">
+<div class="band"><small>Cena 4 · música Somos do Senhor</small><h2>Alegria</h2><p>Jesus te levanta e te leva para os seus pais.</p><div class="pills"><span>Luz branca</span><span>Canta no final</span></div></div>
+<div class="think"><small>Pensa antes de entrar</small>“Dormi. E acordei com Ele.”</div>
+<div class="key"><small>Não pode faltar</small>Abra os olhos, veja o rosto de Jesus e abrace ele pela cintura.</div>
+<div class="box"><h3>Faça nesta ordem</h3><ol class="steps"><li><span><b>Gabriel te toca.</b> Puxe o ar fundo.</span></li><li><span><b>Abre os olhos</b> piscando.</span></li><li><span><b>Vê Jesus.</b> Sorriso grande. Abraço.</span></li><li><span>Ele te leva. <b>Vê os pais e corre.</b></span></li><li><span><b>Abraço dos três.</b> Chora de alegria.</span></li><li><span><b>Vai para o coral e canta.</b></span></li></ol></div>
+</div></article>
+</main><footer class="nav"><button class="ghost" id="prev" type="button">Voltar</button><button id="next" type="button">Começar</button></footer>
+<script>
+(function(){
+  var deck=document.getElementById('deck'),cards=[].slice.call(deck.children),K='np-abel',
+      where=document.getElementById('where'),prev=document.getElementById('prev'),next=document.getElementById('next'),
+      dots=[].slice.call(document.querySelectorAll('#curve button')),cur=-1;
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft-deck.offsetLeft,behavior:'smooth'});}
+  function paint(){
+    var i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===cur)return;cur=i;
+    where.textContent=cards[i].dataset.name;
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
+    prev.disabled=i===0;next.disabled=i===cards.length-1;
+    next.textContent=i===cards.length-1?'Fim':(i===0?'Começar':'Próxima');
+    try{localStorage.setItem(K,i);}catch(e){}
+  }
+  deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint);});
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+  });
+  paint();
+  try{var s=+localStorage.getItem(K);if(s>0&&cards[s]){deck.scrollLeft=cards[s].offsetLeft-deck.offsetLeft;paint();}}catch(e){}
+})();
+</script></body></html>
