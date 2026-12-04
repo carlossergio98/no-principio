@@ -18,7 +18,17 @@ h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #3a8fd9;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+.top button{padding:6px 11px;font-size:14px;white-space:nowrap}
+body.now #now{background:var(--mark);color:var(--onmark);border-color:var(--mark);font-weight:700}
+body.now .card:not(:first-child) .box,body.now .card:not(:first-child) .warn,body.now .band p,body.now .pills{display:none}
+body.now .card:not(:first-child) .in{gap:18px}
+body.now .card:not(:first-child) .band{padding:26px 18px}
+body.now .card:not(:first-child) .band h2{font-size:50px}
+body.now .card:not(:first-child) .think{font-size:32px;line-height:1.2}
+body.now .card:not(:first-child) .key{font-size:29px;line-height:1.25;padding:20px 18px}
+body.now .card:not(:first-child) .say p{font-size:28px}
+</style></head>
 <body>
 
 <style>
@@ -75,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 
 <header class="top">
   <b id="where">Mapa da peça</b>
-  <button id="theme" type="button">Claro / Escuro</button>
+  <button id="now" type="button">Bastidor</button><button id="theme" type="button">Tema</button>
 </header>
 <nav class="curve" id="curve" aria-label="Cenas">
   <button class="c0" data-i="0" aria-label="Mapa" style="background:var(--mute)"></button>
@@ -356,5 +366,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
   try{var s=+localStorage.getItem('adao-cena');if(s>0){deck.scrollLeft=cards[s].offsetLeft-deck.offsetLeft;paint();}}catch(e){}
 })();
 </script>
-</body>
+<script>(function(){var b=document.getElementById('now');if(!b)return;
+function set(on){document.body.classList.toggle('now',on);b.textContent=on?'Completo':'Bastidor';try{localStorage.setItem('np-now',on?1:0);}catch(e){}}
+b.addEventListener('click',function(){set(!document.body.classList.contains('now'));});
+try{if(localStorage.getItem('np-now')==='1')set(true);}catch(e){}})();</script></body>
 </html>

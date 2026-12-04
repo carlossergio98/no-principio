@@ -62,8 +62,18 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .nav button{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 18px/1 var(--display);background:var(--btn);color:var(--onbtn)}
 .nav button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);flex:0 0 34%}
 .nav button:disabled{opacity:.3}
+</style><style>
+.top button{padding:6px 11px;font-size:14px;white-space:nowrap}
+body.now #now{background:var(--mark);color:var(--onmark);border-color:var(--mark);font-weight:700}
+body.now .card:not(:first-child) .box,body.now .card:not(:first-child) .warn,body.now .band p,body.now .pills{display:none}
+body.now .card:not(:first-child) .in{gap:18px}
+body.now .card:not(:first-child) .band{padding:26px 18px}
+body.now .card:not(:first-child) .band h2{font-size:50px}
+body.now .card:not(:first-child) .think{font-size:32px;line-height:1.2}
+body.now .card:not(:first-child) .key{font-size:29px;line-height:1.25;padding:20px 18px}
+body.now .card:not(:first-child) .say p{font-size:28px}
 </style></head><body>
-<header class="top"><b id="where">Anjos fiéis</b><button id="theme" type="button">Claro / Escuro</button></header>
+<header class="top"><b id="where">Anjos fiéis</b><button id="now" type="button">Bastidor</button><button id="theme" type="button">Tema</button></header>
 <nav class="curve" id="curve" aria-label="Cenas"><button data-i="0" aria-label="Mapa" style="--e:#4a5563;--eon:#fff"></button>
 <button data-i="1" aria-label="Cena 1" style="--e:#dfe6ee;--eon:#0e141b"></button>
 <button data-i="2" aria-label="Cena 2" style="--e:#b5382f;--eon:#fff"></button>
@@ -175,4 +185,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
   paint();
   try{var s=+localStorage.getItem(K);if(s>0&&cards[s]){deck.scrollLeft=cards[s].offsetLeft-deck.offsetLeft;paint();}}catch(e){}
 })();
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('now');if(!b)return;
+function set(on){document.body.classList.toggle('now',on);b.textContent=on?'Completo':'Bastidor';try{localStorage.setItem('np-now',on?1:0);}catch(e){}}
+b.addEventListener('click',function(){set(!document.body.classList.contains('now'));});
+try{if(localStorage.getItem('np-now')==='1')set(true);}catch(e){}})();</script></body></html>
