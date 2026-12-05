@@ -39,6 +39,20 @@ body.now .card:not(:first-child) .say p{font-size:28px}
 .sug{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border:1.5px dashed var(--line);border-radius:6px;padding:2px 6px}
 body.now .card:not(:first-child) .box.pos{display:block}
 body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
+</style><style>
+.tl{display:flex;flex-direction:column;gap:5px}
+.tl small{font:700 12px/1 var(--body);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.tl div{display:grid;grid-template-columns:repeat(17,1fr);gap:3px}
+.tl span{height:22px;border-radius:5px;background:var(--line);color:var(--mute);font:700 10px/22px var(--body);text-align:center;opacity:.55}
+.tl span.me{background:var(--ink);color:var(--bg);opacity:.35}
+.tl span.on{background:var(--e);color:var(--eon);opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.all li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.all li:first-child{border-top:0}
+.all li b{font:800 15px/26px var(--display);width:26px;height:26px;border-radius:7px;text-align:center;background:var(--line);color:var(--mute)}
+.all li.me b{background:var(--ink);color:var(--bg)}
+.all li.out{color:var(--mute)}
+.all li em{font-style:normal;font-size:13px;font-weight:700}
+.all li button{border:0;border-radius:999px;background:var(--mark);color:var(--onmark);font:700 13px/1 var(--body);padding:6px 10px}
 </style></head>
 <body>
 
@@ -100,15 +114,15 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
 </header>
 <nav class="curve" id="curve" aria-label="Cenas">
   <button class="c0" data-i="0" aria-label="Mapa" style="background:var(--mute)"></button>
-  <button class="c1" data-i="1" aria-label="Cena 1" style="background:var(--e)"></button>
-  <button class="c2" data-i="2" aria-label="Cena 2" style="background:var(--e)"></button>
-  <button class="c3" data-i="3" aria-label="Cena 3" style="background:var(--e)"></button>
-  <button class="c4" data-i="4" aria-label="Cena 4" style="background:var(--e)"></button>
-  <button class="c5" data-i="5" aria-label="Cena 5" style="background:var(--e)"></button>
-  <button class="c6" data-i="6" aria-label="Cena 6" style="background:var(--e)"></button>
-  <button class="c7" data-i="7" aria-label="Cena 7" style="background:var(--e)"></button>
-  <button class="c8" data-i="8" aria-label="Cena 8" style="background:var(--e)"></button>
-  <button class="c9" data-i="9" aria-label="Cena 9" style="background:var(--e)"></button>
+  <button class="c1" data-i="1" aria-label="Cena 6" style="background:var(--e)"></button>
+  <button class="c2" data-i="2" aria-label="Cena 7" style="background:var(--e)"></button>
+  <button class="c3" data-i="3" aria-label="Cena 8" style="background:var(--e)"></button>
+  <button class="c4" data-i="4" aria-label="Cena 9" style="background:var(--e)"></button>
+  <button class="c5" data-i="5" aria-label="Cena 10" style="background:var(--e)"></button>
+  <button class="c6" data-i="6" aria-label="Cena 12" style="background:var(--e)"></button>
+  <button class="c7" data-i="7" aria-label="Cena 13" style="background:var(--e)"></button>
+  <button class="c8" data-i="8" aria-label="Cena 14" style="background:var(--e)"></button>
+  <button class="c9" data-i="9" aria-label="Cena 16" style="background:var(--e)"></button>
 </nav>
 
 <main class="deck" id="deck">
@@ -116,21 +130,21 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
 <!-- MAPA -->
 <article class="card c0" data-name="Mapa da peça"><div class="in">
   <div class="think"><small>A história do Adão em uma frase</small>Maravilha, amor, perda, culpa. No fim, reencontro.</div>
-  <div class="grid" id="grid">
-    <button class="c1" data-i="1"><b>1</b><span>Ganho vida<br>ESPANTO</span></button>
-    <button class="c2" data-i="2"><b>2</b><span>Os animais<br>FALTA ALGUÉM</span></button>
-    <button class="c3" data-i="3"><b>3</b><span>Eva chega<br>ENCANTO</span></button>
-    <button class="c4" data-i="4"><b>4</b><span>Piquenique<br>PAZ</span></button>
-    <button class="c5" data-i="5"><b>5</b><span>A queda<br>ENTREGA</span></button>
-    <button class="c6" data-i="6"><b>6</b><span>O cordeiro<br>CULPA</span></button>
-    <button class="c7" data-i="7"><b>7</b><span>O filho<br>ESPERANÇA</span></button>
-    <button class="c8" data-i="8"><b>8</b><span>Abel morto<br>EU FALO</span></button>
-    <button class="c9" data-i="9"><b>9</b><span>Morte e volta<br>ALEGRIA</span></button>
+  <div class="box"><h3>A peça inteira · onde você aparece</h3><ul class="all"><li class="out"><b>1</b><span>Abertura</span><em>fora</em></li><li class="out"><b>2</b><span>Invocação: o Céu e a guerra</span><em>fora</em></li><li class="out"><b>3</b><span>A batalha</span><em>fora</em></li><li class="out"><b>4</b><span>Haja Luz</span><em>fora</em></li><li class="out"><b>5</b><span>Disse Deus</span><em>fora</em></li><li class="me"><b>6</b><span><b style="all:unset;font-weight:700">Há um Deus: o homem</b></span><button data-i="1" type="button">Ver</button></li><li class="me"><b>7</b><span><b style="all:unset;font-weight:700">Os animais e o sono</b></span><button data-i="2" type="button">Ver</button></li><li class="me"><b>8</b><span><b style="all:unset;font-weight:700">Eles se Amam</b></span><button data-i="3" type="button">Ver</button></li><li class="me"><b>9</b><span><b style="all:unset;font-weight:700">Casamento e sábado</b></span><button data-i="4" type="button">Ver</button></li><li class="me"><b>10</b><span><b style="all:unset;font-weight:700">A queda</b></span><button data-i="5" type="button">Ver</button></li><li class="out"><b>11</b><span>Quem de Nós</span><em>fora</em></li><li class="me"><b>12</b><span><b style="all:unset;font-weight:700">O sacrifício</b></span><button data-i="6" type="button">Ver</button></li><li class="me"><b>13</b><span><b style="all:unset;font-weight:700">A primeira criança</b></span><button data-i="7" type="button">Ver</button></li><li class="me"><b>14</b><span><b style="all:unset;font-weight:700">Caim e Abel</b></span><button data-i="8" type="button">Ver</button></li><li class="out"><b>15</b><span>Meditação</span><em>fora</em></li><li class="me"><b>16</b><span><b style="all:unset;font-weight:700">Somos do Senhor</b></span><button data-i="9" type="button">Ver</button></li><li class="me"><b>17</b><span>Final: círculo e Do outro lado do rio</span><em>todos</em></li></ul></div><div class="grid" id="grid">
+    <button class="c1" data-i="1"><b>6</b><span>Ganho vida<br>ESPANTO</span></button>
+    <button class="c2" data-i="2"><b>7</b><span>Os animais<br>FALTA ALGUÉM</span></button>
+    <button class="c3" data-i="3"><b>8</b><span>Eva chega<br>ENCANTO</span></button>
+    <button class="c4" data-i="4"><b>9</b><span>Piquenique<br>PAZ</span></button>
+    <button class="c5" data-i="5"><b>10</b><span>A queda<br>ENTREGA</span></button>
+    <button class="c6" data-i="6"><b>12</b><span>O cordeiro<br>CULPA</span></button>
+    <button class="c7" data-i="7"><b>13</b><span>O filho<br>ESPERANÇA</span></button>
+    <button class="c8" data-i="8"><b>14</b><span>Abel morto<br>EU FALO</span></button>
+    <button class="c9" data-i="9"><b>16</b><span>Morte e volta<br>ALEGRIA</span></button>
   </div>
   <div class="box"><h3>Como ler cada cartão</h3>
     <ul class="rules">
       <li><i><span class="sw" style="background:var(--mark)">Amarelo</span></i><span>O gesto que não pode faltar. Esqueceu tudo? Faça só este.</span></li>
-      <li><i><span class="sw" style="background:var(--pink)">Rosa</span></i><span>Sua fala. Só existe na cena 8.</span></li>
+      <li><i><span class="sw" style="background:var(--pink)">Rosa</span></i><span>Sua fala. Só existe na cena 14.</span></li>
       <li><i>Faixa</i><span>A emoção da cena, em letra grande.</span></li>
       <li><i>1, 2, 3</i><span>O que fazer enquanto a música toca.</span></li>
     </ul>
@@ -144,18 +158,18 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   </div>
   <div class="box"><h3>O corpo conta a história</h3>
     <ul class="rules">
-      <li><i>Cenas 1 a 4</i><span><b>Leve.</b> Peito aberto, passo largo, olho arregalado.</span></li>
-      <li><i>Cenas 5 a 9</i><span><b>Pesado.</b> Ombro caído, passo curto, cabeça baixa.</span></li>
-      <li><i>Final</i><span><b>Leve de novo.</b> Igual à cena 1.</span></li>
+      <li><i>Cenas 6 a 9</i><span><b>Leve.</b> Peito aberto, passo largo, olho arregalado.</span></li>
+      <li><i>Cenas 10 a 16</i><span><b>Pesado.</b> Ombro caído, passo curto, cabeça baixa.</span></li>
+      <li><i>Final</i><span><b>Leve de novo.</b> Igual à cena 6.</span></li>
     </ul>
   </div>
 </div></article>
 
-<!-- CENA 1 -->
-<article class="card c1" data-name="Cena 1 · Ganho vida"><div class="in">
-  <div class="band"><small>CENA 1 · música Há um Deus</small><h2>Espanto</h2><p>Primeiro segundo de vida de um ser humano.</p>
+<!-- CENA 6 -->
+<article class="card c1" data-name="Cena 6 · Ganho vida"><div class="in">
+  <div class="band"><small>Cena 6 de 17 · música Há um Deus</small><h2>Espanto</h2><p>Primeiro segundo de vida de um ser humano.</p>
     <div class="pills"><span>Corpo leve</span><span>Começa deitado, coberto</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · de “Antes de começar” até “Disse Deus”</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><span class="sug">sugestão</span></div><p>Você não está em cena. Sugestão: atrás do palco, porque sua entrada é com a cortina fechada.</p></div><div class="pr"><small>Antes · Narração: a Terra e o homem</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>O Cleiton te prepara.</p></div><div class="pr"><small>Nesta cena · Há um Deus</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fecha: deita e é coberto com o tecido. Depois ganha vida.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Eu não existia. Agora existo.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 6 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="on">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · de “Cena 1 · Antes de começar” até “Cena 5 · Disse Deus”</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><span class="sug">sugestão</span></div><p>Você não está em cena. Sugestão: atrás do palco, porque sua entrada é com a cortina fechada.</p></div><div class="pr"><small>Antes · Cena 6 · Narração: a Terra e o homem</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>O Cleiton te prepara.</p></div><div class="pr"><small>Nesta cena · Cena 6 · Há um Deus</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fecha: deita e é coberto com o tecido. Depois ganha vida.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Eu não existia. Agora existo.”</div>
   <div class="key"><small>Não pode faltar</small>Puxe o ar com força pelo nariz, como quem volta do fundo da piscina.</div>
   <div class="box"><h3>Faça nesta ordem</h3><ol class="steps">
     <li><span><b>Imóvel</b> debaixo do tecido. Você ainda é barro.</span></li>
@@ -173,11 +187,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> não levante rápido nem saia andando normal.</p>
 </div></article>
 
-<!-- CENA 2 -->
-<article class="card c2" data-name="Cena 2 · Os animais"><div class="in">
-  <div class="band"><small>CENA 2 · narração</small><h2>Falta alguém</h2><p>Diversão com os bichos. No fim, um suspiro de solidão.</p>
+<!-- CENA 7 -->
+<article class="card c2" data-name="Cena 7 · Os animais"><div class="in">
+  <div class="band"><small>Cena 7 de 17 · narração</small><h2>Falta alguém</h2><p>Diversão com os bichos. No fim, um suspiro de solidão.</p>
     <div class="pills"><span>Corpo leve</span><span>Termina dormindo</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Animais e sono</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Animais, depois dorme.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Todos têm par. E eu?”</div>
+  <div class="tl"><small>Na peça inteira · Cena 7 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="on">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 7 · Animais e sono</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Animais, depois dorme.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Todos têm par. E eu?”</div>
   <div class="key"><small>Não pode faltar</small>Segure dois bichos juntos. Olhe para eles, procure alguém em volta e baixe os ombros.</div>
   <div class="box"><h3>Faça nesta ordem</h3><ol class="steps">
     <li><span>Bruno te leva aos animais. <b>Pega um de cada vez.</b></span></li>
@@ -190,11 +204,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> a solidão aqui é pequena. Guarde o choro para depois.</p>
 </div></article>
 
-<!-- CENA 3 -->
-<article class="card c3" data-name="Cena 3 · Eva chega"><div class="in">
-  <div class="band"><small>CENA 3 · música Eles se Amam</small><h2>Encanto</h2><p>O primeiro encontro e o primeiro casamento.</p>
+<!-- CENA 8 -->
+<article class="card c3" data-name="Cena 8 · Eva chega"><div class="in">
+  <div class="band"><small>Cena 8 de 17 · música Eles se Amam</small><h2>Encanto</h2><p>O primeiro encontro e o primeiro casamento.</p>
     <div class="pills"><span>Corpo leve</span><span>Sempre inclinado para ela</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Eles se Amam</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Acorda, recebe a Eva.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Ela é igual a mim.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 8 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="on">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 8 · Eles se Amam</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Acorda, recebe a Eva.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Ela é igual a mim.”</div>
   <div class="key"><small>Não pode faltar</small>Quando ver a Eva, congele por dois segundos. Boca meio aberta.</div>
   <div class="box"><h3>Enquanto a música toca</h3><ul class="song">
     <li><i>1</i><span><b>Acordo.</b> Espreguiça grande. Passa a mão no lado da costela e olha para o Robson sem entender. Chegam flores e pétalas: só observa, curioso.</span></li>
@@ -214,11 +228,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> seus olhos só vão para dois lugares: ela e a Trindade.</p>
 </div></article>
 
-<!-- CENA 4 -->
-<article class="card c4" data-name="Cena 4 · Piquenique"><div class="in">
-  <div class="band"><small>CENA 4 · música Inevitável</small><h2>Paz</h2><p>Sábado no jardim. Não falta nada.</p>
+<!-- CENA 9 -->
+<article class="card c4" data-name="Cena 9 · Piquenique"><div class="in">
+  <div class="band"><small>Cena 9 de 17 · música Inevitável</small><h2>Paz</h2><p>Sábado no jardim. Não falta nada.</p>
     <div class="pills"><span>Corpo leve e solto</span><span>Sentado quase o tempo todo</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Narração: casamento e sábado</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Piquenique. Cortina fecha: ajuda o Cleiton a pôr o altar no tanque.</p></div><div class="pr"><small>Nesta cena · Inevitável</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Piquenique.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Tenho tudo: ela, o jardim e Deus aqui comigo.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 9 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="on">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 9 · Narração: casamento e sábado</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Piquenique. Cortina fecha: ajuda o Cleiton a pôr o altar no tanque.</p></div><div class="pr"><small>Nesta cena · Cena 9 · Inevitável</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Piquenique.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Tenho tudo: ela, o jardim e Deus aqui comigo.”</div>
   <div class="key"><small>Não pode faltar</small>No fim, ela encosta a cabeça no seu ombro e vocês ficam quietos. Ficar parado aqui é o certo.</div>
   <div class="box"><h3>Enquanto a música toca</h3><ul class="song">
     <li><i>1</i><span><b>Gabriel senta com vocês.</b> Recebe como amigo querido: abre espaço, sorri, oferece fruta. Olha para ele e escuta.</span></li>
@@ -235,11 +249,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> trocar de tarefa a cada 5 segundos parece nervosismo. Vá até o fim de cada uma.</p>
 </div></article>
 
-<!-- CENA 5 -->
-<article class="card c5" data-name="Cena 5 · A queda"><div class="in">
-  <div class="band"><small>CENA 5 · só narração · sua cena principal</small><h2>Entrega</h2><p>Adão entende tudo e escolhe cair para não perder Eva.</p>
+<!-- CENA 10 -->
+<article class="card c5" data-name="Cena 10 · A queda"><div class="in">
+  <div class="band"><small>Cena 10 de 17 · só narração · sua cena principal</small><h2>Entrega</h2><p>Adão entende tudo e escolhe cair para não perder Eva.</p>
     <div class="pills"><span>Começa leve</span><span>Termina pesado</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · A queda</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Pega a cesta atrás do palco, entra perto do tanque. No fim sai atrás da Eva.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Não consigo ficar sem ela.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 10 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="on">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 10 · A queda</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Pega a cesta atrás do palco, entra perto do tanque. No fim sai atrás da Eva.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Não consigo ficar sem ela.”</div>
   <div class="key"><small>Não pode faltar</small>Com o fruto na mão, conte até 5. Olhe para o alto pela última vez. Morda de olhos fechados.</div>
   <div class="box"><h3>Enquanto Eva é tentada</h3><p><b>De costas, cuidando das plantas.</b> Tira folha seca, ajeita galho. Pequeno e calmo. <b>Não olhe para trás.</b></p></div>
   <div class="box"><h3>Os 4 degraus</h3><ol class="steps">
@@ -258,11 +272,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> morder rápido mata a cena. A pausa é a cena.</p>
 </div></article>
 
-<!-- CENA 6 -->
-<article class="card c6" data-name="Cena 6 · O cordeiro"><div class="in">
-  <div class="band"><small>CENA 6 · música Sangue, o preço do perdão</small><h2>Culpa</h2><p>A primeira morte do mundo. E é a sua mão que mata.</p>
+<!-- CENA 12 -->
+<article class="card c6" data-name="Cena 12 · O cordeiro"><div class="in">
+  <div class="band"><small>Cena 12 de 17 · música Sangue, o preço do perdão</small><h2>Culpa</h2><p>A primeira morte do mundo. E é a sua mão que mata.</p>
     <div class="pills"><span>Corpo pesado</span><span>Mãos tremendo</span><span>Começa sentado no tanque</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · de “Narração: o concílio” até “Quem de Nós”</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Espera.</p></div><div class="pr"><small>Nesta cena · Narração: o sacrifício</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fechada: senta perto do tanque, chorando.</p></div><div class="pr"><small>Nesta cena · Sangue, o preço do perdão</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Sacrifício.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Um inocente vai morrer por minha causa.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 12 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="on">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · de “Cena 11 · Narração: o concílio” até “Cena 11 · Quem de Nós”</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Espera.</p></div><div class="pr"><small>Nesta cena · Cena 12 · Narração: o sacrifício</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fechada: senta perto do tanque, chorando.</p></div><div class="pr"><small>Nesta cena · Cena 12 · Sangue, o preço do perdão</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Sacrifício.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Um inocente vai morrer por minha causa.”</div>
   <div class="key"><small>Não pode faltar</small>Erga a faca devagar, tremendo. Vire o rosto, feche os olhos e desça o golpe.</div>
   <div class="box"><h3>Enquanto a música toca</h3><ul class="song">
     <li><i>1</i><span><b>Vergonha, sentado.</b> Encolhido. Alterna: rosto nas mãos, olhar no chão, olhar para as próprias mãos. Olha para Eva de longe e desvia.</span></li>
@@ -277,11 +291,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Cuidado:</b> não olhe para a Raíssa. Ela é a voz da história, não está na cena.</p>
 </div></article>
 
-<!-- CENA 7 -->
-<article class="card c7" data-name="Cena 7 · O filho"><div class="in">
-  <div class="band"><small>CENA 7 · música A primeira criança</small><h2>Esperança</h2><p>Vocês acham que o bebê é o Salvador prometido.</p>
+<!-- CENA 13 -->
+<article class="card c7" data-name="Cena 13 · O filho"><div class="in">
+  <div class="band"><small>Cena 13 de 17 · música A primeira criança</small><h2>Esperança</h2><p>Vocês acham que o bebê é o Salvador prometido.</p>
     <div class="pills"><span>Corpo leve de novo</span><span>Mais cuidadoso que antes</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Narração: a promessa</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fechada: Cleiton e Junior posicionam você e a Stephanie.</p></div><div class="pr"><small>Nesta cena · A primeira criança</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#1f9a68;color:#fff">🚶 Corredor</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#1f9a68;color:#fff">🚶 Corredor</span></div><p>Beijo na barriga, saem pelo corredor, voltam com o Joca, brincam no palco, saem pelo corredor.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Deus não desistiu de nós.”</div>
+  <div class="tl"><small>Na peça inteira · Cena 13 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="on">13</span><span class="me">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 13 · Narração: a promessa</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Cortina fechada: Cleiton e Junior posicionam você e a Stephanie.</p></div><div class="pr"><small>Nesta cena · Cena 13 · A primeira criança</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#1f9a68;color:#fff">🚶 Corredor</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#1f9a68;color:#fff">🚶 Corredor</span></div><p>Beijo na barriga, saem pelo corredor, voltam com o Joca, brincam no palco, saem pelo corredor.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Deus não desistiu de nós.”</div>
   <div class="key"><small>Não pode faltar</small>Ajoelhe, duas mãos na barriga dela, encoste o ouvido e beije.</div>
   <div class="box"><h3>Faça nesta ordem</h3><ol class="steps">
     <li><span><b>Barriga:</b> a caixa amarela.</span></li>
@@ -294,11 +308,11 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <div class="box"><h3>Detalhe que emociona</h3><p>Olha para o filho, olha para o alto e <b>agradece em silêncio.</b></p></div>
 </div></article>
 
-<!-- CENA 8 -->
-<article class="card c8" data-name="Cena 8 · Abel morto"><div class="in">
-  <div class="band"><small>CENA 8 · narração · A ÚNICA VEZ QUE VOCÊ FALA</small><h2>Desespero</h2><p>A morte chegou na sua casa. E começou naquela mordida.</p>
+<!-- CENA 14 -->
+<article class="card c8" data-name="Cena 14 · Abel morto"><div class="in">
+  <div class="band"><small>Cena 14 de 17 · narração · A ÚNICA VEZ QUE VOCÊ FALA</small><h2>Desespero</h2><p>A morte chegou na sua casa. E começou naquela mordida.</p>
     <div class="pills"><span>Entra rápido</span><span>Trava</span><span>Desaba</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Caim e Abel</small><div class="zs"><span class="z" style="background:#f2b619;color:#16130a">⬇️ Fundo da igreja</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><span class="sug">sugestão</span></div><p>Espera no fundo com a Andressa. Entra quando o Abel cai.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Ouvi um barulho. Cadê meus filhos?”</div>
+  <div class="tl"><small>Na peça inteira · Cena 14 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="on">14</span><span class="">15</span><span class="me">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Nesta cena · Cena 14 · Caim e Abel</small><div class="zs"><span class="z" style="background:#f2b619;color:#16130a">⬇️ Fundo da igreja</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><span class="sug">sugestão</span></div><p>Espera no fundo com a Andressa. Entra quando o Abel cai.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Ouvi um barulho. Cadê meus filhos?”</div>
   <div class="key"><small>Não pode faltar</small>Veja o corpo e trave. Dois segundos sem se mexer e sem respirar.</div>
   <div class="box"><h3>Antes da fala</h3><ol class="steps">
     <li><span><b>Entra procurando,</b> rápido. Ainda não chora.</span></li>
@@ -327,12 +341,12 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
   <p class="warn"><b>Depois:</b> abraçado ao corpo, balançando de leve, até a cortina fechar.</p>
 </div></article>
 
-<!-- CENA 9 -->
-<article class="card c9" data-name="Cena 9 · Morte e volta"><div class="in">
-  <div class="band"><small>CENA 9 · música Somos do Senhor</small><h2>Dor, depois alegria</h2><p>Enterra o filho, perde a esposa, morre e ressuscita.</p>
-    <div class="pills"><span>Velho e pesado</span><span>No fim, leve como na cena 1</span></div></div>
-  <div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · Meditação (15 min)</small><div class="zs"><span class="z" style="background:#4a5563;color:#fff">❔ Roteiro não diz</span></div><p>Roteiro não diz se você fica atrás da cortina com o Abel.</p></div><div class="pr"><small>Nesta cena · Somos do Senhor: enterro</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Prepara o corpo, chora, sai para trás do palco.</p></div><div class="pr"><small>Nesta cena · Somos do Senhor: morte</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Entra com a Eva. Ela morre, você morre.</p></div><div class="pr"><small>Nesta cena · Somos do Senhor: ressurreição</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Deitado até Jesus te levantar.</p></div><div class="pr"><small>Depois · Círculo em volta da igreja</small><div class="zs"><span class="z" style="background:#dfe6ee;color:#0e141b">⭕ Círculo</span></div><p>De mãos dadas, em silêncio.</p></div><div class="pr"><small>Depois · Do outro lado do rio</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Todos cantam no palco.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Só me resta a promessa.”</div>
-  <div class="key"><small>Não pode faltar</small>Ao ressuscitar, puxe o ar igual à cena 1. Depois caia de joelhos e abra os braços para o seu filho.</div>
+<!-- CENA 16 -->
+<article class="card c9" data-name="Cena 16 · Morte e volta"><div class="in">
+  <div class="band"><small>Cena 16 de 17 · música Somos do Senhor</small><h2>Dor, depois alegria</h2><p>Enterra o filho, perde a esposa, morre e ressuscita.</p>
+    <div class="pills"><span>Velho e pesado</span><span>No fim, leve como na cena 6</span></div></div>
+  <div class="tl"><small>Na peça inteira · Cena 16 de 17</small><div><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="me">6</span><span class="me">7</span><span class="me">8</span><span class="me">9</span><span class="me">10</span><span class="">11</span><span class="me">12</span><span class="me">13</span><span class="me">14</span><span class="">15</span><span class="on">16</span><span class="">17</span></div></div><div class="box pos"><h3>📍 Onde eu fico</h3><div class="pr"><small>Antes · Cena 15 · Meditação (15 min)</small><div class="zs"><span class="z" style="background:#4a5563;color:#fff">❔ Roteiro não diz</span></div><p>Roteiro não diz se você fica atrás da cortina com o Abel.</p></div><div class="pr"><small>Nesta cena · Cena 16 · Somos do Senhor: enterro</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span><i>→</i><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span></div><p>Prepara o corpo, chora, sai para trás do palco.</p></div><div class="pr"><small>Nesta cena · Cena 16 · Somos do Senhor: morte</small><div class="zs"><span class="z" style="background:#6d3fc9;color:#fff">🚪 Atrás do palco</span><i>→</i><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Entra com a Eva. Ela morre, você morre.</p></div><div class="pr"><small>Nesta cena · Cena 16 · Somos do Senhor: ressurreição</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Deitado até Jesus te levantar.</p></div><div class="pr"><small>Depois · Cena 17 · Círculo em volta da igreja</small><div class="zs"><span class="z" style="background:#dfe6ee;color:#0e141b">⭕ Círculo</span></div><p>De mãos dadas, em silêncio.</p></div><div class="pr"><small>Depois · Cena 17 · Do outro lado do rio</small><div class="zs"><span class="z" style="background:#e0456f;color:#fff">🎭 Palco</span></div><p>Todos cantam no palco.</p></div></div><!--pos--><div class="think"><small>Pensa antes de entrar</small>“Só me resta a promessa.”</div>
+  <div class="key"><small>Não pode faltar</small>Ao ressuscitar, puxe o ar igual à cena 6. Depois caia de joelhos e abra os braços para o seu filho.</div>
   <div class="box"><h3>Enquanto a música toca</h3><ul class="song">
     <li><i>1</i><span><b>Enterro.</b> O grito é da Eva, sua dor é calada. Tira Abel do colo dela com cuidado. Deita como quem põe criança para dormir. Ajeita o cabelo. Abraça ela. Saem apoiados.</span></li>
     <li><i>2</i><span><b>Morte.</b> Voltam velhos, curvados. Ela deita e morre. Mão dela na sua testa. Deita ao lado, de mãos dadas, fecha os olhos. Imóvel.</span></li>
@@ -347,7 +361,7 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
 
 <footer class="nav">
   <button class="ghost" id="prev" type="button">Voltar</button>
-  <button id="next" type="button">Cena 1</button>
+  <button id="next" type="button">Cena 6</button>
 </footer>
 
 <script>
@@ -361,7 +375,7 @@ body.now .card:not(:first-child) .box.pos .pr p{font-size:19px}
     where.textContent=cards[i].dataset.name;
     dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
     prev.disabled=i===0;next.disabled=i===cards.length-1;
-    next.textContent=i===cards.length-1?'Fim':(i===0?'Cena 1':'Próxima cena');
+    next.textContent=i===cards.length-1?'Fim':(i===0?'Cena 6':'Próxima cena');
     try{localStorage.setItem('adao-cena',i);}catch(e){}
   }
   deck.addEventListener('scroll',function(){window.requestAnimationFrame(paint);});
